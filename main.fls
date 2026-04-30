@@ -1,0 +1,4 @@
+PWD /Users/lucas763/Documents/EAE-143B
+INPUT /opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/web2c/texmf.cnf
+INPUT /opt/homebrew/Cellar/texlive/20260301/share/texmf-var/web2c/pdftex/pdflatex.fmt
+INPUT /Users/lucas763/Documents/EAE-143B/main.tex

@@ -1,0 +1,10 @@
+# Fdb version 4
+["pdflatex"] 1777569704.16253 "/Users/lucas763/Documents/EAE-143B/main.tex" "main.pdf" "main" 1777569753.68148 2
+  "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/web2c/texmf.cnf" 1772380719 43633 14bbc273cebd985e64ab1a698333eaf9 ""
+  "/opt/homebrew/Cellar/texlive/20260301/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1772380719 3636958 d2062700e4b629ba1467c28603bfdc8d ""
+  "main.tex" 1777569526.30603 15105 470bf3641370cbf1af7f95e1577aa8c2 ""
+  (generated)
+  "main.aux"
+  "main.log"
+  "main.pdf"
+  (rewritten before read)
