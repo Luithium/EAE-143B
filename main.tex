@@ -1,0 +1,396 @@
+\documentclass[12pt, letterpaper]{article}
+
+% -------------------------------------------------------
+% Packages
+% -------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{amsmath}
+
+% -------------------------------------------------------
+% Header / Footer
+% -------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{v.PDR.1.0}
+\rfoot{\thepage}
+
+% -------------------------------------------------------
+% Section formatting (AIAA-style numbered sections)
+% -------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\Roman{section}.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\Alph{subsection}.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize}{\arabic{subsubsection}.}{0.5em}{}
+
+% -------------------------------------------------------
+% Hyperlink setup
+% -------------------------------------------------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% -------------------------------------------------------
+% Document begins
+% -------------------------------------------------------
+\begin{document}
+
+% ========================
+% TITLE PAGE
+% ========================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    {\LARGE\textbf{Preliminary Design Review}}\\[0.5cm]
+    {\Large\textbf{Inspection of Non-cooperative Resident Space Objects\\in Low Earth Orbit}}\\[1.5cm]
+
+    % Mission patch — replace with your actual image file
+    \includegraphics[width=0.45\textwidth]{mission_patch.png}\\[1.5cm]
+
+    {\large University of California, Davis}\\
+    {\normalsize College of Engineering}\\
+    {\normalsize Department of Mechanical and Aerospace Engineering}\\[1.5cm]
+
+    \rule{\textwidth}{0.4pt}\\[0.5cm]
+
+    {\normalsize
+        Chis, Lucas \textbar{} Guerra, Aidan \textbar{} Haugseth, John \textbar{}
+        Hendra, Jordy \textbar{} Jacobs, Josh\\
+        Li, Wilson \textbar{} Long, Rachel \textbar{} Luebke, Anna\\
+        Tumimbang, Luis Carlos \textbar{} Witte, Ryan \textbar{} Wright, Jackson
+    }
+\end{titlepage}
+
+% ========================
+% TABLE OF CONTENTS
+% ========================
+\tableofcontents
+\newpage
+
+% ========================
+% LIST OF FIGURES & TABLES
+% ========================
+\section*{List of Figures and Tables}
+\addcontentsline{toc}{section}{List of Figures and Tables}
+
+\textbf{List of Figures}
+\begin{itemize}
+    \item Figure 1. Test Figure
+\end{itemize}
+
+\textbf{List of Tables}
+\begin{itemize}
+    \item Table 1. Test Table
+    \item Table 2.
+\end{itemize}
+
+\newpage
+
+% ========================
+% NOMENCLATURE
+% ========================
+\section*{Nomenclature}
+\addcontentsline{toc}{section}{Nomenclature}
+
+\begin{tabbing}
+    \hspace{2.5cm} \= \kill
+    SHINE   \> = Spacecraft, Surveyor for the High-fidelity Inspection of Non-cooperative Entities \\
+    LEO     \> = Low Earth Orbit \\
+    CONOPS  \> = Concept of Operations \\
+    $C_x$   \> = Force coefficient in the $x$ direction \\
+    $C_y$   \> = Force coefficient in the $y$ direction \\
+    $c$     \> = Chord \\
+    $dt$    \> = Time step \\
+    $F_x$   \> = $x$ component of the resultant pressure force acting on the vehicle \\
+    $F_y$   \> = $y$ component of the resultant pressure force acting on the vehicle \\
+    $f, g$  \> = Generic functions \\
+    $h$     \> = Height \\
+    $i$     \> = Time index during navigation \\
+    $J$     \> = Waypoint index \\
+    $K$     \> = Trailing-edge (TE) nondimensional angular deflection rate \\
+\end{tabbing}
+
+\newpage
+
+% ========================
+% SECTION I — SUMMARY
+% ========================
+\section{Summary}
+
+\subsection{Executive Summary}
+
+For your review, this document outlines the preliminary design evolution of our spacecraft SHINE.
+SHINE reflects the summation of our preliminary solutions in fulfilling the mission requirements
+for the inspection of non-cooperative resident space objects in Low Earth Orbit. The mission was
+designed by Dr.\ Rich Wittle and Adam Zufall for the 2026 EAE 143B Senior Design Capstone.
+
+Throughout the first half of the capstone, the CONOPS team has documented the foundational
+operations timeline for the mission. The timeline summarized herein begins with the research and
+development phase. The phase will occur in April of 2026 and is expected to extend four years.
+Therefore, 2030 is targeted for the launch of SHINE from Vandenberg Space Station aboard
+SpaceX's Falcon 9. Following the initial orbital injection from the launch vehicle, two successive
+years will be allotted to an inspection phase. The inspection phase targets two resident objects in
+the respective order of approach: ARIANE 5 (NORAD ID: 27387) and the SL-16 rocket booster
+(NORAD ID: 25861). Succeeding the two-year timeline for inspection operations, one year will be
+allotted for an extraneous science demonstration phase to fulfill the required minimum three-year
+operational lifetime. To follow, in 2034, the termination phase prepares the spacecraft for ablative
+disposal in Earth's atmosphere. Accordingly, the aforementioned operational phases summate to a
+lifecycle length of approximately eight years.
+
+To support project logistics and provide structure to the proposed CONOPS, the document has
+highlighted key strategies and analyses for effective project management. To study the feasibility
+of the project, SWOT, risk, and cost analyses were conducted. These provide a high-level
+perspective on the capabilities of the team and spacecraft in fulfilling the mission requirements.
+Furthermore, the organisation of the project is managed through the design of breakdown diagrams
+while spacecraft configurations are tracked via the documentation of variables through a control
+document.
+
+Provided the management structure, the team comfortably operates divided into eight major
+spacecraft subsystems: inspection, structures, communication, C\&DH, propulsion, EPS, ADCS,
+and thermal. Accordingly, each subsystem documents their derived requirements, the conducted
+trades, and the methods of analysis to size and develop their system.
+
+Overall, the mission requirements proposed drove the management of our project and the design of
+our spacecraft. It is expected therefore that this document will provide to the best of its abilities a
+guide through each stage of the preliminary developmental cycle of SHINE.
+
+\subsection{Dimensioned Drawings}
+
+In this section we plan to include dimensioned drawings of our spacecraft SHINE. Due to the
+preliminary stages of our development cycle, we lack the data to generate a drawing fit for the
+preliminary design review.
+
+\subsection{Major Performance Parameters}
+
+% TODO: Add major performance parameters table here
+
+\newpage
+
+% ========================
+% SECTION II — INTRODUCTION
+% ========================
+\section{Introduction}
+
+\subsection{Mission Overview}
+
+SHINE is a novel spacecraft developed to provide solutions to the requirements proposed by our
+stakeholders. We identify our stakeholders as Dr.\ Rich Whittle and Adam Zuffal, who provide
+guidance, information, and a holistic view of the progress of our project. The project can be
+summarized as a research and development exercise focused around a hypothetical space mission.
+
+The mission objective is described as an inspection of non-cooperative resident space objects in
+LEO. Specifically, we are required to inspect two resident objects within two years of initial
+on-orbit operations. These two objects are in near-polar and sun-synchronous orbits with unknown
+attitudes. The following table displays the menu of possible targets for selection:
+
+\begin{table}[h!]
+    \centering
+    \caption{Resident Space Object Targets}
+    \begin{tabular}{lc}
+        \toprule
+        \textbf{Resident Space Object} & \textbf{NORAD ID} \\
+        \midrule
+        ENVISAT   & 27386 \\
+        SL-16 R/B & 25400 \\
+        SL-16 R/B & 25861 \\
+        ARIANE 5  & 27387 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The two targets to be selected will then undergo inspection by our spacecraft SHINE. SHINE
+therefore shall adhere to the prescribed mission requirements as provided to us by our stakeholders.
+These mission requirements cover considerations in orbit, safety, propulsion, and the overall
+mission lifecycle. These requirements are further detailed in the following table:
+
+% Mission Requirements Table
+\begin{longtable}{>{\bfseries}p{1.8cm} p{4cm} p{4.5cm} p{3.5cm}}
+    \caption{Mission Requirements} \label{tab:mission_req} \\
+    \toprule
+    \textbf{Req. ID} & \textbf{Requirement} & \textbf{Sub-requirements} & \textbf{Notes} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Req. ID} & \textbf{Requirement} & \textbf{Sub-requirements} & \textbf{Notes} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+
+    MR.01 &
+    The mission shall inspect at least 2 non-cooperative resident space objects (RSOs) within 2 years of initial on-orbit operations. &
+    \begin{minipage}[t]{4.5cm}
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item[a)] All targets non-cooperative with the possibility of unknown attitude states and rotation rates.
+            \item[b)] All targets reside in LEO: altitude $\sim$600--900 km, near-polar / SSO inclination.
+        \end{itemize}
+    \end{minipage} &
+    --- \\[6pt]
+
+    MR.02 &
+    The inspection mission shall perform close-range inspection of each target without physical contact. &
+    \begin{minipage}[t]{4.5cm}
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item[a)] The inspection mission shall inspect at least 1 target with sufficient resolution to resolve features $\geq$5\,mm from standoff.
+            \item[b)] Inspection missions shall be capable of identifying major external features, characterize the target's attitude and state of motion, and assess the presence of large-scale damage.
+        \end{itemize}
+    \end{minipage} &
+    --- \\[6pt]
+
+    MR.03 &
+    The mission shall operate safely in proximity to non-cooperative targets. &
+    \begin{minipage}[t]{4.5cm}
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item[a)] Mission shall include defined approach, inspection, and departure phases for each target.
+            \item[b)] Mission shall include provisions to minimise collision risk during all proximity operations.
+        \end{itemize}
+    \end{minipage} &
+    \begin{minipage}[t]{3.5cm}
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item[a)] No intentional physical contact with any target.
+            \item[b)] Human-in-the-loop decision points shall be incorporated into the concept of operations.
+        \end{itemize}
+    \end{minipage} \\[6pt]
+
+    MR.04 &
+    The mission shall be capable of transferring between multiple targets using onboard propulsion. &
+    \begin{minipage}[t]{4.5cm}
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item[a)] Spacecraft shall rendezvous with and inspect at least two distinct targets.
+            \item[b)] All required propellant shall be carried onboard at launch.
+        \end{itemize}
+    \end{minipage} &
+    --- \\[6pt]
+
+    MR.05 &
+    The mission shall be compatible with a single-launch architecture. &
+    \begin{minipage}[t]{4.5cm}
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item[a)] Spacecraft shall fit within a single commercial 5-m class launch vehicle fairing.
+            \item[b)] Total spacecraft wet mass shall not exceed 1{,}500\,kg at launch.
+        \end{itemize}
+    \end{minipage} &
+    --- \\[6pt]
+
+    MR.06 &
+    The mission shall support data return to Earth sufficient to enable post-inspection analysis. &
+    \begin{minipage}[t]{4.5cm}
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item[a)] All inspection data shall be returned to Earth within the mission lifetime.
+            \item[b)] The mission shall define a communications architecture capable of supporting inspection operations.
+        \end{itemize}
+    \end{minipage} &
+    --- \\[6pt]
+
+    MR.07 &
+    The mission shall have a minimum operational lifetime of 3 years on orbit. &
+    --- & --- \\[6pt]
+
+    MR.08 &
+    The mission shall comply with orbital debris mitigation and end-of-life disposal requirements. &
+    \begin{minipage}[t]{4.5cm}
+        Mission shall consider 3 methods of disposal:
+        \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
+            \item Deorbit to below 300\,km circular altitude
+            \item Lower perigee below 180\,km (elliptical orbit)
+            \item Increase drag area to ensure reentry within 1 year
+        \end{itemize}
+    \end{minipage} &
+    --- \\
+
+\end{longtable}
+
+\subsection{Background and Reference Missions}
+
+The history of inspection missions has spanned several decades since its inception in the era of
+the Cold War~\cite{ref1}. Once the fog of war settled, the original purpose of inspection spacecraft
+has slowly shifted from seek-to-destroy to seek-to-repair. This positive shift has led to a breadth
+in accessibility that has led to hardware and theoretical advancements in rendezvous technology.
+Therefore, our research has capitalized on these advancements utilizing them to lay the
+technological and theoretical foundation of our design. Hence, the following table outlines
+several missions that reflect our mission statement:
+
+\begin{table}[h!]
+    \centering
+    \caption{Reference Missions}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Mission} & \textbf{Comments} \\
+        \midrule
+        % TODO: Add reference missions here
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+
+% ========================
+% SECTION III — REQUIREMENTS ANALYSIS
+% ========================
+\section{Requirements Analysis}
+
+% TODO: Wilson
+
+\newpage
+
+% ========================
+% SECTION IV — RISK ANALYSIS
+% ========================
+\section{Risk Analysis}
+
+% TODO: Jordy
+
+\newpage
+
+% ========================
+% SECTION V — PROJECT MANAGEMENT
+% ========================
+\section{Project Management}
+
+% TODO: Wilson — introductory paragraph
+
+\subsection{Project Organisation}
+
+% TODO: Introductory paragraph
+
+\subsubsection{Product Breakdown Structure}
+
+% PBS stuff
+
+\subsubsection{Work Breakdown Structure}
+
+% WBS stuff
+
+\subsubsection{Organisational Breakdown Structure}
+
+% OBS stuff
+
+\subsection{Scheduling}
+
+% Gantt Chart Stuff \& process of delegation
+
+% ========================
+% REFERENCES
+% ========================
+\newpage
+\begin{thebibliography}{9}
+    \bibitem{ref1}
+    % TODO: Add full reference citation
+    Author, A.\ A., ``Title of Article,'' \textit{Journal Name}, Vol.~X, No.~Y, Year, pp.~ZZ--ZZ.
+\end{thebibliography}
+
+\end{document}
+
