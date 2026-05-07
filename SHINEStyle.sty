@@ -1,0 +1,277 @@
+% =============================================================================
+%  SHINEStyle.sty  --  S.H.I.N.E. "BEACON" Corporate Design
+%  Distinctive brand system: Beacon Gold on Void with cool tech accents.
+%
+%  Usage:
+%     \usepackage{shinebeacon}              % default light-theme document
+%     \usepackage[dark]{shinebeacon}        % dark-theme variant
+%     \usepackage[notitlepage]{shinebeacon} % skip auto title page styling
+%
+%  Recommended companions (loaded automatically when available):
+%     fontspec / inter / firasans     -> brand typography
+%     pgfplots, booktabs, colortbl    -> charts & tables
+%     hyperref                        -> link colors
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{SHINEStyle}[2026/05/03 v1.0 SHINE BEACON Corporate Design]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ------- options -------------------------------------------------------------
+\newif\ifsb@dark\sb@darkfalse
+\DeclareOption{dark}{\sb@darktrue}
+\newif\ifsb@notitle\sb@notitlefalse
+\DeclareOption{notitlepage}{\sb@notitletrue}
+\ProcessOptions\relax
+
+% =============================================================================
+%  COLOR SYSTEM
+% =============================================================================
+% --- Brand
+\definecolor{sbBeacon}   {HTML}{FFC857}   % PRIMARY signature gold
+\definecolor{sbVoid}     {HTML}{0E1116}
+\definecolor{sbHull}     {HTML}{1E2530}
+\definecolor{sbStardust} {HTML}{EDF2F4}
+
+% --- Tech accents (categorical)
+\definecolor{sbPlasma}   {HTML}{06D6A0}
+\definecolor{sbIris}     {HTML}{7B61FF}
+\definecolor{sbSignal}   {HTML}{EF476F}
+\definecolor{sbSky}      {HTML}{4CC9F0}
+\definecolor{sbEmber}    {HTML}{F77F00}
+\definecolor{sbMoss}     {HTML}{80B918}
+
+% --- Neutrals
+\definecolor{sbSlate}    {HTML}{8D99AE}
+\definecolor{sbSlateDark}{HTML}{5C6478}
+\definecolor{sbSlateLite}{HTML}{C5CCD9}
+
+% --- Categorical aliases
+\colorlet{sbCat1}{sbBeacon}
+\colorlet{sbCat2}{sbPlasma}
+\colorlet{sbCat3}{sbSignal}
+\colorlet{sbCat4}{sbIris}
+\colorlet{sbCat5}{sbSky}
+\colorlet{sbCat6}{sbEmber}
+\colorlet{sbCat7}{sbMoss}
+\colorlet{sbCat8}{sbSlate}
+
+% --- Semantic
+\colorlet{sbGo}{sbPlasma}
+\colorlet{sbWarn}{sbBeacon}
+\colorlet{sbFail}{sbSignal}
+\colorlet{sbInfo}{sbSky}
+
+% --- Risk-matrix tints (light theme tones)
+\definecolor{sbRiskLow} {HTML}{D4F1E4}
+\definecolor{sbRiskMed} {HTML}{FFE9B0}
+\definecolor{sbRiskHigh}{HTML}{FAD0D7}
+
+% --- Sequential gold (for tikz/pgfplots colormaps)
+\definecolor{sbGold1}{HTML}{FFF6DC}
+\definecolor{sbGold2}{HTML}{FFE9A8}
+\definecolor{sbGold3}{HTML}{FFD877}
+\definecolor{sbGold4}{HTML}{FFC857}
+\definecolor{sbGold5}{HTML}{E0A52F}
+\definecolor{sbGold6}{HTML}{9E6F12}
+
+% --- Theme-aware aliases (resolved by [dark] option)
+\ifsb@dark
+  \colorlet{sbBg}{sbVoid}
+  \colorlet{sbFg}{sbStardust}
+  \colorlet{sbMuted}{sbSlate}
+  \colorlet{sbGrid}{sbHull}
+\else
+  \colorlet{sbBg}{sbStardust}
+  \colorlet{sbFg}{sbVoid}
+  \colorlet{sbMuted}{sbSlateDark}
+  \colorlet{sbGrid}{sbSlateLite}
+\fi
+
+% =============================================================================
+%  PAGE / DOCUMENT THEMING (only if dark option active)
+% =============================================================================
+\ifsb@dark
+  \RequirePackage{pagecolor}
+  \pagecolor{sbVoid}\color{sbStardust}
+\fi
+
+% =============================================================================
+%  TYPOGRAPHY  (graceful fallbacks)
+% =============================================================================
+\IfFileExists{inter.sty}{%
+   \RequirePackage[sfdefault]{inter}%
+}{%
+   \IfFileExists{FiraSans.sty}{%
+      \RequirePackage[sfdefault]{FiraSans}%
+   }{%
+      \RequirePackage{helvet}\renewcommand{\familydefault}{\sfdefault}%
+   }%
+}
+
+% =============================================================================
+%  PGFPLOTS  --  branded cycle list & default style
+% =============================================================================
+\pgfplotscreateplotcyclelist{shinebeacon}{%
+  {sbCat1, line width=1.6pt, mark=*}\\
+  {sbCat2, line width=1.6pt, mark=square*}\\
+  {sbCat3, line width=1.6pt, mark=triangle*}\\
+  {sbCat4, line width=1.6pt, mark=diamond*}\\
+  {sbCat5, line width=1.6pt, mark=pentagon*}\\
+  {sbCat6, line width=1.6pt, mark=*, dashed}\\
+  {sbCat7, line width=1.6pt, mark=square*, dashed}\\
+  {sbCat8, line width=1.6pt, mark=triangle*, dashed}\\
+}
+
+% Sequential gold colormap for surface/heat plots
+\pgfplotsset{
+  colormap={shinebeacon}{
+    rgb255=(255,246,220) rgb255=(255,233,168) rgb255=(255,216,119)
+    rgb255=(255,200,87)  rgb255=(224,165,47)  rgb255=(158,111,18)
+  },
+  colormap={shinediverging}{
+    rgb255=(122,31,56)  rgb255=(239,71,111)  rgb255=(248,168,184)
+    rgb255=(244,248,247)
+    rgb255=(156,231,207) rgb255=(6,214,160)  rgb255=(4,96,74)
+  },
+  /pgfplots/shine plot/.style={
+     cycle list name=shinebeacon,
+     axis line style={sbFg, line width=0.9pt},
+     axis x line=bottom,
+     axis y line=none,
+     ymajorgrids=true,
+     grid style={sbGrid, line width=0.5pt},
+     tick style={sbFg},
+     tick align=outside,
+     ticklabel style={sbFg, font=\footnotesize},
+     label style={sbFg, font=\small},
+     title style={
+        sbFg, font=\bfseries,
+        at={(0,1.05)}, anchor=south west,
+     },
+     legend style={
+        draw=none, fill=none, font=\footnotesize,
+        text=sbFg,
+        cells={anchor=west},
+     },
+     every axis plot/.append style={line width=1.6pt},
+     width=11cm, height=6.5cm,
+  }
+}
+
+% =============================================================================
+%  TITLE & ACCENT MACROS
+% =============================================================================
+% The signature element: a 3pt gold bar followed by the title text.
+\newcommand{\sbtitlebar}[1]{%
+  \par\vspace{0.4em}%
+  \noindent\textcolor{sbBeacon}{\rule[-2pt]{3pt}{14pt}}\;%
+  {\bfseries\Large\color{sbFg}#1}\par
+  \vspace{0.2em}%
+}
+
+\newcommand{\sbsubtitle}[1]{%
+  \par\noindent{\itshape\color{sbMuted}#1}\par\vspace{0.6em}%
+}
+
+\newcommand{\sbsection}[1]{%
+  \par\vspace{1.2em}\noindent
+  \textcolor{sbBeacon}{\rule[-1pt]{2pt}{10pt}}\;%
+  {\bfseries\large\color{sbFg}\MakeUppercase{#1}}\par
+  \vspace{0.4em}%
+}
+
+% =============================================================================
+%  TABLE STYLES  (require booktabs + colortbl + xtab + etoolbox)
+% =============================================================================
+\RequirePackage{etoolbox}
+
+\AtBeginDocument{%
+  \@ifpackageloaded{colortbl}{}{\RequirePackage{colortbl}}%
+  \@ifpackageloaded{booktabs}{}{\RequirePackage{booktabs}}%
+  \@ifpackageloaded{xtab}{}{\RequirePackage{xtab}}%
+}
+
+% Automatic alternating row colors — no \sbstripes call needed.
+\AtBeginEnvironment{tabular}   {\rowcolors{2}{sbBg}{sbSlateLite!30}}
+\AtBeginEnvironment{tabularx}  {\rowcolors{2}{sbBg}{sbSlateLite!30}}
+\AtBeginEnvironment{xltabular} {\rowcolors{2}{sbBg}{sbSlateLite!30}}
+\AtBeginEnvironment{longtable} {\rowcolors{2}{sbBg}{sbSlateLite!30}}
+\AtBeginEnvironment{xtabular}  {\rowcolors{2}{sbBg}{sbSlateLite!30}}
+
+% \sbstripes is kept for manual override.
+% To DISABLE for one table: call \rowcolors{0}{}{} as first line inside the env.
+
+% --- Generic helpers (work in tabular, longtable AND xtabular) --------------
+% Header *row* marker:  place ONCE at the start of a row.  Sets only the
+% row background (\rowcolor); cell-level styling is cell-scoped and must be
+% applied per cell via \sbheadercell.
+\newcommand{\sbheaderrow}{\rowcolor{sbVoid}}
+
+% Header *cell* helper: wraps each cell's content with the brand text style.
+% Use in EVERY cell of a header row (because \color/\bfseries are cell-scoped).
+\newcommand{\sbheadercell}[1]{\textcolor{sbStardust}{\bfseries #1}}
+
+% Striped body rows.  Place IMMEDIATELY before \begin{tabular|xtabular}.
+\newcommand{\sbstripes}{\rowcolors{2}{sbBg}{sbSlateLite!30}}
+
+% --- xtab continuation markers -----------------------------------------------
+% Italic muted notes for "continued" / "continues" lines in xtab head/tail.
+% Argument: number of columns spanned.
+\newcommand{\sbxtabcontfrom}[1]{%
+  \multicolumn{#1}{@{}l@{}}{\small\itshape\color{sbMuted}%
+    \textellipsis\,fortgesetzt von voriger Seite}\\[2pt]
+}
+\newcommand{\sbxtabcontto}[1]{%
+  \multicolumn{#1}{@{}r@{}}{\small\itshape\color{sbMuted}%
+    fortgesetzt auf nächster Seite\,\textellipsis}\\[2pt]
+}
+
+% --- One-shot xtabular setup -------------------------------------------------
+% \sbxtabsetup{<n_cols>}{<header row>}
+% where <header row> = \sbheadercell{...} & \sbheadercell{...} & ...
+%
+% Configures \tablefirsthead, \tablehead, \tabletail, \tablelasttail
+% with branded colors and continuation markers in one call.
+%
+% Example:
+%   \sbxtabsetup{3}{\sbheadercell{Req-ID} & \sbheadercell{Description}
+%                   & \sbheadercell{Status}}
+%   \sbstripes
+%   \begin{xtabular}{lp{8cm}c}
+%      R-001 & Pointing accuracy & \textcolor{sbGo}{\bfseries PASS} \\
+%      ...
+%   \end{xtabular}
+\newcommand{\sbxtabsetup}[2]{%
+  \tablefirsthead{%
+    \sbheaderrow #2\\[2pt]%
+  }%
+  \tablehead{%
+    \sbxtabcontfrom{#1}%
+    \sbheaderrow #2\\[2pt]%
+  }%
+  \tabletail{\sbxtabcontto{#1}}%
+  \tablelasttail{}%
+}
+
+% =============================================================================
+%  HYPERREF (optional)
+% =============================================================================
+\AtBeginDocument{%
+  \@ifpackageloaded{hyperref}{%
+    \hypersetup{
+      colorlinks=false,
+      linkcolor=false,
+      citecolor=false,
+      urlcolor=false,
+      filecolor=false,
+    }%
+  }{}%
+}
+
+\endinput
+
+\endinput
