@@ -7,6 +7,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{float}
 \usepackage{longtable}
 \usepackage{hyperref}
 \usepackage{setspace}
@@ -16,11 +17,23 @@
 \usepackage{enumitem}
 \usepackage{caption}
 \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\renewcommand{\arraystretch}{1.2}
+\graphicspath{ {./Images/} }
+
+%\usepackage{Stylesheet}
+\usepackage{adjustbox}
+\usepackage{SHINEStyle}
 
 % -------------------------------------------------------
 % Header / Footer
 % -------------------------------------------------------
 \pagestyle{fancy}
+\setlength{\headheight}{15pt}
 \fancyhf{}
 \lhead{v.PDR.1.0}
 \rfoot{\thepage}
@@ -43,6 +56,12 @@
 }
 
 % -------------------------------------------------------
+% New Functions/Commands
+% -------------------------------------------------------
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}} % Fixed width and centered columns in tables
+\newcommand{\specialcell}[2][c]{\begin{tabular}[#1]{@{}c@{}}#2\end{tabular}} % Line breaks in a table cell
+
+% -------------------------------------------------------
 % Document begins
 % -------------------------------------------------------
 \begin{document}
@@ -57,8 +76,8 @@
     {\LARGE\textbf{Preliminary Design Review}}\\[0.5cm]
     {\Large\textbf{Inspection of Non-cooperative Resident Space Objects\\in Low Earth Orbit}}\\[1.5cm]
 
-    % Mission patch — replace with your actual image file
-    \includegraphics[width=0.45\textwidth]{mission_patch.png}\\[1.5cm]
+
+    \includegraphics[width=0.45\textwidth]{shinelogo.PNG}\\[1.5cm]
 
     {\large University of California, Davis}\\
     {\normalsize College of Engineering}\\
@@ -86,16 +105,19 @@
 \section*{List of Figures and Tables}
 \addcontentsline{toc}{section}{List of Figures and Tables}
 
-\textbf{List of Figures}
-\begin{itemize}
-    \item Figure 1. Test Figure
-\end{itemize}
+% Is there a reason why we weren't using these commands before?
+\listoffigures
+% \textbf{List of Figures}
+% \begin{itemize}
+%     \item Figure 1. Test Figure
+% \end{itemize}
 
-\textbf{List of Tables}
-\begin{itemize}
-    \item Table 1. Test Table
-    \item Table 2.
-\end{itemize}
+\listoftables
+% \textbf{List of Tables}
+% \begin{itemize}
+%     \item Table 1. Test Table
+%     \item Table 2.
+% \end{itemize}
 
 \newpage
 
@@ -109,7 +131,9 @@
     \hspace{2.5cm} \= \kill
     SHINE   \> = Spacecraft, Surveyor for the High-fidelity Inspection of Non-cooperative Entities \\
     LEO     \> = Low Earth Orbit \\
+    SSO     \> = Sun Synchronous Orbit \\
     CONOPS  \> = Concept of Operations \\
+    SRP     \> = Solar Radiation Pressure \\
     $C_x$   \> = Force coefficient in the $x$ direction \\
     $C_y$   \> = Force coefficient in the $y$ direction \\
     $c$     \> = Chord \\
@@ -135,20 +159,20 @@
 For your review, this document outlines the preliminary design evolution of our spacecraft SHINE.
 SHINE reflects the summation of our preliminary solutions in fulfilling the mission requirements
 for the inspection of non-cooperative resident space objects in Low Earth Orbit. The mission was
-designed by Dr.\ Rich Wittle and Adam Zufall for the 2026 EAE 143B Senior Design Capstone.
+designed by Dr.\ Rich Whittle and Adam Zufall for the 2026 EAE 143B Senior Design Capstone.
 
 Throughout the first half of the capstone, the CONOPS team has documented the foundational
 operations timeline for the mission. The timeline summarized herein begins with the research and
-development phase. The phase will occur in April of 2026 and is expected to extend four years.
-Therefore, 2030 is targeted for the launch of SHINE from Vandenberg Space Station aboard
+development phase. The phase will occur in April of 2026 and is expected to extend three years.
+Therefore, 2029 is targeted for the launch of SHINE from Vandenberg Space Station aboard
 SpaceX's Falcon 9. Following the initial orbital injection from the launch vehicle, two successive
 years will be allotted to an inspection phase. The inspection phase targets two resident objects in
 the respective order of approach: ARIANE 5 (NORAD ID: 27387) and the SL-16 rocket booster
 (NORAD ID: 25861). Succeeding the two-year timeline for inspection operations, one year will be
 allotted for an extraneous science demonstration phase to fulfill the required minimum three-year
-operational lifetime. To follow, in 2034, the termination phase prepares the spacecraft for ablative
+operational lifetime. To follow, in 2032, the termination phase prepares the spacecraft for ablative
 disposal in Earth's atmosphere. Accordingly, the aforementioned operational phases summate to a
-lifecycle length of approximately eight years.
+lifecycle length of approximately six years.
 
 To support project logistics and provide structure to the proposed CONOPS, the document has
 highlighted key strategies and analyses for effective project management. To study the feasibility
@@ -211,13 +235,12 @@ attitudes. The following table displays the menu of possible targets for selecti
     \end{tabular}
 \end{table}
 
-The two targets to be selected will then undergo inspection by our spacecraft SHINE. SHINE
-therefore shall adhere to the prescribed mission requirements as provided to us by our stakeholders.
+The two selected targets will then be inspected by our spacecraft SHINE. SHINE, therefore shall adhere to the prescribed mission requirements as provided to us by our stakeholders.
 These mission requirements cover considerations in orbit, safety, propulsion, and the overall
-mission lifecycle. These requirements are further detailed in the following table:
+mission life cycle. These requirements are further detailed in the following table:
 
 % Mission Requirements Table
-\begin{longtable}{>{\bfseries}p{1.8cm} p{4cm} p{4.5cm} p{3.5cm}}
+\begin{longtable}{>{\bfseries}p{1.8cm} p{4cm} p{4.5cm} p{3.5cm}} 
     \caption{Mission Requirements} \label{tab:mission_req} \\
     \toprule
     \textbf{Req. ID} & \textbf{Requirement} & \textbf{Sub-requirements} & \textbf{Notes} \\
@@ -235,7 +258,7 @@ mission lifecycle. These requirements are further detailed in the following tabl
     \begin{minipage}[t]{4.5cm}
         \begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]
             \item[a)] All targets non-cooperative with the possibility of unknown attitude states and rotation rates.
-            \item[b)] All targets reside in LEO: altitude $\sim$600--900 km, near-polar / SSO inclination.
+            \item[b)] All targets reside in LEO: altitude $\sim$600--900 km, near-polar/SSO inclination.
         \end{itemize}
     \end{minipage} &
     --- \\[6pt]
@@ -296,7 +319,7 @@ mission lifecycle. These requirements are further detailed in the following tabl
     --- \\[6pt]
 
     MR.07 &
-    The mission shall have a minimum operational lifetime of 3 years on orbit. &
+    The mission shall have a minimum operational lifetime of 3 years in orbit. &
     --- & --- \\[6pt]
 
     MR.08 &
@@ -323,16 +346,24 @@ Therefore, our research has capitalized on these advancements utilizing them to 
 technological and theoretical foundation of our design. Hence, the following table outlines
 several missions that reflect our mission statement:
 
+% TODO: Add missions (Seeker 1.0, SpEye, AERCam?)
+% Maybe just have missions that actually flew?
+
 \begin{table}[h!]
     \centering
     \caption{Reference Missions}
-    \begin{tabular}{ll}
+    \begin{tabular}{cc}
         \toprule
         \textbf{Mission} & \textbf{Comments} \\
         \midrule
-         CPOD \(CubeSAT Proximity Operations Demonstrator\) & Comment \\
-         Mission Name & Comment \\
-         Mission Name & Comment \\
+        Seeker 1.0~\cite{ref2,ref3}  & 
+        \begin{minipage}[t]{4.5cm}
+            Ultra-low cost 3U CubeSat design for autonomous visual inspection of its parent spacecraft. Ultimately failed due to loss of attitude control.
+        \end{minipage}  \\
+        AERCam Sprint~\cite{ref4,ref5}    &
+        \begin{minipage}[t]{4.5cm}
+            Short for Autonomous Extravehicular Activity Robotic Camera Sprint. 14 inch diameter spherical remotely controlled visual inspector flown aboard STS-87 on December 3, 1997.
+        \end{minipage}  \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -347,6 +378,275 @@ several missions that reflect our mission statement:
 % TODO: Wilson
 
 \newpage
+
+% ========================
+% SECTION VI ? — ConOps
+% ========================
+% TODO: Ryan & Josh
+\section{Concept of Operations}
+
+\subsection{Introduction}
+% Brief introduction to the CONOPS Section
+The Concept of Operations (CONOPS) is a broad description of how the mission will function practically. This means it will show how, when, and where requirements are being met without going into the technical details discussed in other aspects of the report. This is a preliminary outline of what the mission will look like and will continue to be updated as the mission becomes more defined.
+
+\subsection{Timeline} 
+% Timeline of entire mission
+This mission will be focused on the inspection of two defunct upper stages of rockets left in near sun-synchronous LEO from previous missions. Due to the prohibitively high cost of plane changes the targets were primarily picked based on their respective orbital plane alignments. This process led to the selection of Ariane 5 (Norad: 27387) and SL-16 R/B (Norad: 25816) debris as their RAAN's are expected to align around May 5 of 2030 as described in more detail in the [INSERT SECTION HERE] Section. To accomplish the required goals the operations are broken up according to the timeline as described in Figure~{fig:timeline}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth,]{ConOps_Timeline.png}
+    \caption{Timeline of Operations}
+    \label{fig:timeline}
+\end{figure}
+
+Broadly speaking we will have 4 phases to the mission separated by orbit adjustments and changes in goals. Starting with Launch a little over a year before predicted alignment SHINE will be inserted into an orbit at a lower altitude of the Ariane 5 debris to ensure minimal phasing later on. Initial on orbit system checks are expected to be completed within one to two months of launch. After this we will perform the burns necessary to approach the piece of debris.
+
+% [INSERT PROX OPS HERE]
+
+After a 6 month period dedicated to inspecting Ariane 5 SHINE will back off the target and enter into a holding orbit as it waits for the optimal RAAN alignment. Although predicted to occur in May, there is a high likelihood of the alignment occurring in the 5 months before and after the predicted date, so SHINE may spend some considerable time in this orbit. Once alignment occurs, SHINE will perform a plane change maneuver correcting for the small difference in inclinations (~0.8 degrees). It will then lower its altitude in a series of steps to match the phase of SL-16 R/B debris. Prox Ops are then repeated before backing off.
+
+To satisfy the 3 year mission timeline, SHINE will then spend the rest of its lifespan in another holding orbit. If other feasible targets are identified and on board resources are determined to be satisfactory, it could be used to inspect them with the same procedures as the previous debris. In May of 2032, 3 years after launch the end of life disposal process will begin. SHINE will perform a single retrograde burn to drop its perigee below 180km per mission requirements. This will result in a rapid decay in the orbit with re-entry occurring shortly after and ending the mission.
+
+\subsection{Launch and Startup}
+
+% Launch and Initialization
+
+\subsection{Operations}
+
+% How the spacecraft will meet up with, inspect, and communicate data about the targets
+
+\subsection{Maintenance}
+% Groundstations, Monitoring, and Adjustments
+The orbital maintenance demands on the spacecraft are typically a sizable fraction of the delta v budget. But since we will be spending most of our time matching the orbits of inactive debris, many of the perturbations that disrupt a Keplerian orbit end up keeping our satellite in line with the target. This means that we can conserve propellant as our spacecraft will also behave like a free floating piece of debris. Specifically the perturbations from the Earth's oblateness and 3rd body dynamics depend only on an objects orbit and therefore effect both SHINE and the debris equally. This limits the number of perturbations that will have to be considered. The main sources of LEO perturbations are listed in Table \ref{tab:Perturbations}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Orbital Perturbations}
+    \label{tab:Perturbations}
+    \begin{tabular}{|C{3.5cm}|C{5cm}|C{2.8cm}|}
+        \toprule
+        \textbf{Perturbation} & \textbf{Dependent On} & \textbf{Requires Correction} \\
+        \midrule
+        Higher Order Geopotentials  & Orbital Parameters                                    & X \\
+        Sun/Moon                    & Orbital Parameters                                    & X \\
+        Atmospheric Drag            & Altitude, Solar Activity, Geometry                    & \checkmark \\
+        Solar Radiation Pressure    & Solar Activity, Geometry, Time in Sun, Reflectivity   & \checkmark \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% This is the table for delta v calcs, but there is no section to put them in currently
+% \begin{table}[h!]
+%     \centering
+%     \begin{tabular}{|C{3cm}|C{5cm}|C{3cm}|}
+%         \toprule
+%         \textbf{Sequence} & \textbf{Plane Change Optimization} & \textbf{Total Delta V} \\
+%         \midrule
+%         SL-16 R/B to Ariane 5   & \specialcell{Separate Plane Change\\ Combined Plane Change}    & \specialcell{362.0 [$m/s$]\\ 331.7 [$m/s$]} \\
+%         \textbf{Ariane 5 to SL-16 R/B}   & \specialcell{Separate Plane Change\\ \textbf{Combined Plane Change}}    & \specialcell{324.7 [$m/s$]\\ \textbf{294.1 [$m/s$]}} \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+As this is still a preliminary stage of development, many of the fine details that would be required to calculate the geometry, materials, etc. are undefined. To make up for this table 9-10 from SMAD has several different spacecraft with relevant aerodynamic parameters. Using Landsat-1 as a stand in for SHINE due to its similar weight (891 kg) estimates for atmospheric drag and solar radiation pressure acting on SHINE and the Debris are found in Table ~\ref{tab:Pert_Mag}.
+  
+\begin{table}[h!]
+    \centering
+    \caption{Perturbation Magnitude Estimate}
+    \label{tab:Pert_Mag}
+    \begin{tabular}{|C{6cm}|C{3cm}|C{3cm}|C{3cm}|}
+        \toprule
+        \textbf{} & \textbf{SHINE (Both Orbits)} & \textbf{Ariane 5} & \textbf{SL-16 R/B} \\
+        \midrule
+        mass [$kg$]                             & 1200    & 1190    & 8300 \\ \hline
+        Ballistic Coefficient Est. [$kg/m^2$]  & 74.1  & 74.1 & 131\\ \hline
+        Atmospheric Density [$kg/m^3$]      & \specialcell{$8.89\times10^-14$\\$1.62\times10^-14$}  &  $1.62\times10^-14$ & $8.89\times10^-14$\\ \hline
+        Velocity Magnitude [$km/s$]          & \specialcell{7.54\\7.48} & 7.48 & 7.54 \\ \hline
+        Acceleration Due to Drag [$m/s^2$]  & \specialcell{$3.4\times10^-8$\\ $6.1\times10^-9$} & $6.1\times10^-9$ & $1.9\times10^-8$ \\ \hline
+        Cross-Sectional Area [$m^2$]        & 14.0  & 15.2 & 40.6 \\ \hline
+        Acceleration Due to SRP [$m/s^2$]   & $5.3\times10^-8$ & $5.8\times10^-8$ & $2.2\times10^-8$ \\\hline
+        $(a_{drag} + a_{SRP})\times1\ year$ [$m/s$]      & \specialcell{2.73\\1.85} & 2.01 & 1.30 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The final row of the table is a hypothetical worst case scenario where both accelerations are constant and acting together against the velocity at all times. The small values from this worst case scenarios show that these perturbations will  have a negligible effect on the overall trajectory of the three spacecraft. In addition to these already tiny accelerations, because the drag and SRP will be acting on SHINE and the target in the same direction, their relative change in velocity will be even smaller. This makes the delta v required to maintain relative velocity with the target even less, thus making the delta-v required for orbital maintenance even more negligible.
+
+\subsection{End of Life Disposal}
+
+% Disengaging Targets, and Disposal into atmosphere
+
+\newpage
+
+
+
+
+% ========================
+% INSPECTION SUBSYSTEM
+% ========================
+\section{Inspection Subsystem}
+
+\subsection{Overview}
+
+The InspectiSHINE subsystem is responsible for meeting the primary mission requirement of observing and inspecting targeted space debris at a resolution of 5 mm. The selected resident space objects are the Ariane 5 upper stage rocket and the SL-16 R/B upper stage rocket. The inspection system is designed around the minimum sensor requirements needed to satisfy the 5 mm feature-resolution requirement while limiting power, data, and mass demands.
+
+In addition to the 5 mm inspection requirement, the spacecraft must be able to detect orbital debris from a range of 300 m. This detection range supports the transition from far-range rendezvous operations to tighter proximity operations, where ADCS can begin using camera-based inputs for improved relative navigation. The inspection system must also estimate the attitude state and angular speed of the debris.
+
+\subsection{Keepout Zones}
+
+The keepout zone defines the minimum safe distance between SHINE and the target debris during inspection operations. This distance is driven by the physical volume occupied by the target, positional uncertainty, and the stopping distance required to prevent collision.
+
+The largest selected target, the SL-16 R/B upper stage, was used to size the keepout zone. The SL-16 R/B is approximated as a cylindrical body with an exterior diameter of 3.9 m and a height of 10.4 m. The center of the target frame is assumed to be near the target center of gravity. The damage zone is defined as the spherical volume swept by the rocket body if it rotates about all three principal axes. For this cylindrical geometry, the resulting damage sphere has a radius of 5.2 m.
+
+To provide additional margin, the keepout zone also includes navigation positional uncertainty and relative stopping distance. The preliminary navigation positional uncertainty is estimated as 2 m. The relative stopping distance is estimated as 2.8 m based on spacecraft mass, maximum thrust, reaction time, and the time required for SHINE to slow to a stop. Therefore, the minimum safe inspection distance is approximated as
+
+\begin{equation}
+    Z_{\min} = Z_D + Z_{SRM} + Z_{NPU}
+\end{equation}
+
+where $Z_D$ is the damage-zone radius, $Z_{SRM}$ is the stop/reaction margin, and $Z_{NPU}$ is the navigation positional uncertainty. Using the preliminary values,
+
+\begin{equation}
+    Z_{\min} = 5.2~\text{m} + 2.8~\text{m} + 2.0~\text{m} = 10.0~\text{m}
+\end{equation}
+
+Thus, SHINE shall maintain a minimum inspection distance of approximately 10 m from the target center of rotation.
+
+% Uncomment and update the filename once the figure is uploaded to Overleaf
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.75\textwidth]{keepout_zones.png}
+%     \caption{Preliminary keepout-zone definition for the SL-16 R/B target.}
+%     \label{fig:keepout_zones}
+% \end{figure}
+
+\subsection{Resolution Requirements}
+
+The 10 m minimum inspection distance defines the geometric limits used to size the inspection sensors. Two cases are considered: the minimum resolution case and the maximum resolution case. The minimum resolution case corresponds to imaging the side surface of the debris from the safety distance. The maximum resolution case corresponds to imaging the opposing circular surface while facing the front circular surface, which requires the sensor to maintain 5 mm resolution across the full target geometry.
+
+The camera field of view required for the side-view inspection case is calculated using
+
+\begin{equation}
+    FOV = 2\tan^{-1}\left(\frac{H/2}{Z_{\min} - R/2}\right)
+\end{equation}
+
+where $H$ is the target height and $R$ is the target diameter. The required image-plane height is then
+
+\begin{equation}
+    Y_{\min} = 2Z_{\min}\tan\left(\frac{FOV}{2}\right)
+\end{equation}
+
+and the required pixel resolution is
+
+\begin{equation}
+    Res = \frac{Y}{0.005}
+\end{equation}
+
+For the minimum resolution case,
+
+\begin{equation}
+    FOV = 2\tan^{-1}\left(\frac{5.2}{8.05}\right) = 65.72^\circ \approx 66^\circ
+\end{equation}
+
+\begin{equation}
+    Y_{\min} = 2(10)\tan\left(\frac{66^\circ}{2}\right) = 12.99~\text{m}
+\end{equation}
+
+\begin{equation}
+    Res_{Y,\min} = \frac{12.99}{0.005} = 2597.63~\text{px}
+\end{equation}
+
+For the maximum resolution case,
+
+\begin{equation}
+    Z_{\max} = 2Z_D + Z_{SRM} + Z_{NPU} = 15.2~\text{m}
+\end{equation}
+
+\begin{equation}
+    Y_{\max} = 2(15.2)\tan\left(\frac{66^\circ}{2}\right) = 19.64~\text{m}
+\end{equation}
+
+\begin{equation}
+    Res_{Y,\max} = \frac{19.64}{0.005} = 3927.45~\text{px}
+\end{equation}
+
+The corresponding horizontal field of view is based on the target diameter:
+
+\begin{equation}
+    FOV_X = 2\tan^{-1}\left(\frac{1.95}{4.8}\right) = 44.22^\circ \approx 45^\circ
+\end{equation}
+
+For the minimum horizontal resolution case,
+
+\begin{equation}
+    Res_{X,\min} = \frac{3.9}{0.005} = 780~\text{px}
+\end{equation}
+
+For the maximum horizontal resolution case,
+
+\begin{equation}
+    X_{\max} = 2(15.2)\tan\left(\frac{45^\circ}{2}\right) = 12.34~\text{m}
+\end{equation}
+
+\begin{equation}
+    Res_{X,\max} = \frac{12.34}{0.005} = 2468.83~\text{px}
+\end{equation}
+
+Therefore, the minimum required camera resolution is approximately $3930 \times 2470$ px. Since this does not correspond to a common industry-standard aspect ratio, a $4096 \times 3072$ px sensor is selected. This resolution satisfies the requirement when the longer sensor axis is aligned with the length of the cylindrical debris. Region-of-interest cropping may be used to obtain the required inspection frame while maintaining the 5 mm feature-resolution requirement.
+
+\subsection{Sensor Selection}
+
+Modern CMOS cameras are the primary inspection sensors for SHINE when sufficient lighting is available. A single CMOS camera can satisfy the 5 mm resolution requirement; however, two CMOS cameras are included for redundancy. The use of two CMOS cameras also enables stereo-vision depth estimation during close-range inspection and provides a comparison point for LiDAR-derived range data.
+
+A LiDAR system is required because CMOS cameras alone do not directly provide reliable range and three-dimensional geometry data at larger distances. The LiDAR system supports target detection, relative navigation, safety-distance verification, and attitude-state estimation. Since the target debris may be rotating, a flash LiDAR is preferred over scanning LiDAR because flash LiDAR captures a three-dimensional scene in a single pulse and avoids distortions caused by sequential scanning.
+
+An infrared sensor is also considered for inspection during eclipse or poor visible-light conditions. Although optimal lighting windows are expected during the multi-month rendezvous timeline, an infrared sensor improves redundancy and can provide useful thermal information about the target. The inspection sensor suite therefore consists of two CMOS visual cameras, one flash LiDAR, and one infrared camera.
+
+\subsection{Functions and Internal Interfaces}
+
+InspectiSHINE interfaces primarily with the Electrical Power Subsystem and the Command and Data Handling subsystem. A major design driver is the high data rate produced by the inspection sensors. A high-resolution image of approximately 6 MP at 16-bit depth and high frame rate can produce data rates greater than 7 Gbps per optical sensor. This exceeds common spacecraft communication protocols, such as SpaceWire at approximately 200 Mbps and Ethernet links near 1 Gbps.
+
+To reduce data-handling complexity, the inspection architecture uses edge processing. Each sensor node performs local processing, stores relevant data, and passes only necessary information through the subsystem data pipeline. Each node consists of a sensor element, data manager, and storage or buffer. This approach reduces the burden on the main flight computer and allows each sensor to use algorithms specific to its data type.
+
+A Sensor Manager is included as the primary interface between InspectiSHINE and C\&DH. The Sensor Manager coordinates sensor operation, parses inspection data, and provides the main point of contact for other spacecraft subsystems requiring inspection information or control.
+
+During human-in-the-loop inspection operations, SHINE may wait for ground commands to verify safety, approve rendezvous states, or execute desired inspection maneuvers. To support operator feedback, compressed image data can be routed through the Sensor Manager to C\&DH. For example, live visual feedback at 5 fps, $1080 \times 720$ resolution, and 16-bit pixel depth produces an estimated throughput of 62 Mbps, which remains below the 200 Mbps SpaceWire threshold.
+
+\subsection{Trade Studies}
+
+Preliminary trade studies were performed for CMOS cameras, LiDAR sensors, and infrared sensors. These studies considered representative commercial, flight-proven, and non-spaceflight hardware to estimate subsystem size, weight, and power. The selected preliminary architecture includes two CMOS cameras, one infrared camera, and one flash LiDAR.
+
+\begin{table}[H]
+    \centering
+    \caption{Preliminary InspectiSHINE Sensor SWaP Estimate}
+    \label{tab:inspectishine_swap}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Sensor} & \textbf{Size} & \textbf{Mass} & \textbf{Power} & 
+        \textbf{Min Temp.} & \textbf{Max SS Temp.} & \textbf{Max Temp.} \\
+        & \textbf{[cm]} & \textbf{[kg]} & \textbf{[W]} & 
+        \textbf{[$^\circ$C]} & \textbf{[$^\circ$C]} & \textbf{[$^\circ$C]} \\
+        \midrule
+        CMOS Camera 1 & $13 \times 8 \times 10$ & 1.0 & 6  & -17.5 & 57.75 & 60 \\
+        CMOS Camera 2 & $13 \times 8 \times 11$ & 1.0 & 6  & -17.5 & 57.75 & 60 \\
+        LWIR Sensor   & $8 \times 5 \times 10$  & 1.6 & 15 & -33   & 64    & 73 \\
+        Flash LiDAR   & $24 \times 24 \times 16$ & 6.7 & 52 & ---   & ---   & --- \\
+        \midrule
+        \textbf{Total} & --- & \textbf{10.3} & \textbf{79} & \textbf{-33} & \textbf{64} & \textbf{73} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Based on the preliminary SWaP estimate, the InspectiSHINE subsystem has an estimated total mass of 10.3 kg and a maximum power draw of approximately 80 W. The flash LiDAR is the dominant power consumer at approximately 52 W, while the camera sensors each operate at or below 15 W. Since all sensors are unlikely to operate simultaneously during most inspection states, 80 W should be treated as a conservative maximum power estimate.
+
+
+
+
+
+
+
+
 
 % ========================
 % SECTION IV — RISK ANALYSIS
@@ -364,7 +664,7 @@ several missions that reflect our mission statement:
 
 % TODO: Wilson — introductory paragraph
 
-\subsection{Project Organisation}
+\subsection{Project Organization}
 
 % TODO: Introductory paragraph
 
@@ -392,7 +692,18 @@ several missions that reflect our mission statement:
     \bibitem{ref1}
     % TODO: Add full reference citation
     Author, A.\ A., ``Title of Article,'' \textit{Journal Name}, Vol.~X, No.~Y, Year, pp.~ZZ--ZZ.
+    \bibitem{ref2}
+    Banker, B., and Askew, S., ``Seeker 1.0: Prototype Robotic Free Flying Inspector Mission  Overview,'' \textit{Proceedings of the 33rd Annual AIAA/USU Conference on Small Satellites}, AIAA and Utah State University, Logan, UT, 2019.
+    \bibitem{ref3}
+    Pedrotty, S. M., “Seeker Overview and Mission 1 Review- A New Development Approach For In-Space Inspectors,” NASA Johnson Space Center, Houston, TX, October 2020.\\
+    https://www.nasa.gov/smallsat-institute/community-of-practice/seeker-overview-and-mission-1-review-a-new-development-approach-for-in-space-inspectors/
+    \bibitem{ref4}
+    Bibby, J., and Necessary, R., ``Autonomous EVA Robotic Camera (AERCam) Sprint,'' Johnson Space Flight Center, Houston, TX, June 2016.\\
+    https://web.archive.org/web/20161118032746/https://aercam.jsc.nasa.gov/sprint/index.asp
+    \bibitem{ref5}
+    Frederickson, S. E., Duran, S., and Mitchell, J. D., ``Mini AERCam Inspection Robot for  Human Space Missions,'' \textit{Proceedings of the Space 2004 Conference and Exhibit, Session HUMAN-4: Human-Robotic Synergy and Applications of System Biology}, AIAA, San  Diego, CA, 2004.\\
+    https://doi.org/10.2514/6.2004-5843
+    
 \end{thebibliography}
 
 \end{document}
-
